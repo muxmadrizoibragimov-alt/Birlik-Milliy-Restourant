@@ -1,0 +1,1677 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIRLIK Milliy Restorani — Samarqand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #efe6d5;
+      --bg-mesh:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(184, 115, 51, 0.18), transparent 45%),
+        radial-gradient(circle at 75% 82%, rgba(21, 46, 102, 0.12), transparent 48%),
+        radial-gradient(circle at 20% 88%, rgba(242, 207, 102, 0.26), transparent 45%),
+        linear-gradient(160deg, #f6efe2 0%, #eadbc2 55%, #e2cfa9 100%);
+      --bg-surface: rgba(250, 245, 235, 0.88);
+      --bg-hero:
+        radial-gradient(circle at 80% 15%, rgba(246, 215, 118, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(186, 112, 34, 0.34), transparent 50%),
+        linear-gradient(150deg, #0d0a07 0%, #1d150e 52%, #2c1e12 100%);
+      --shadow-light: #ffffff;
+      --shadow-dark: rgba(166, 142, 106, 0.38);
+      --brand-gold: #c69222;
+      --brand-gold-light: #f5d061;
+      --brand-dark: #16110c;
+      --text-main: #1b150f;
+      --text-muted: #665847;
+      --border-soft: rgba(198, 146, 34, 0.28);
+      --danger: #d63649;
+    }
+
+    body.dark-mode {
+      --bg-main: #080706;
+      --bg-mesh:
+        radial-gradient(circle at 14% 12%, rgba(212, 175, 55, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(168, 86, 22, 0.22), transparent 46%),
+        radial-gradient(circle at 22% 84%, rgba(122, 74, 24, 0.20), transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(246, 215, 118, 0.14), transparent 45%),
+        linear-gradient(165deg, #070605 0%, #120e0a 52%, #1a130c 100%);
+      --bg-surface: rgba(20, 16, 12, 0.86);
+      --bg-hero:
+        radial-gradient(circle at 78% 16%, rgba(246, 215, 118, 0.26), transparent 46%),
+        radial-gradient(circle at 16% 82%, rgba(184, 96, 26, 0.30), transparent 50%),
+        linear-gradient(150deg, #080705 0%, #18120c 55%, #261b11 100%);
+      --shadow-light: rgba(246, 215, 118, 0.08);
+      --shadow-dark: rgba(0, 0, 0, 0.88);
+      --brand-gold: #d4af37;
+      --brand-gold-light: #f7d877;
+      --brand-dark: #f7d877;
+      --text-main: #f8f3ea;
+      --text-muted: #b0a18d;
+      --border-soft: rgba(212, 175, 55, 0.26);
+      --danger: #ff5c6e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    body {
+      background: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 470px;
+      min-height: 100vh;
+      background: var(--bg-mesh);
+      padding-bottom: 46px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 10px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+      gap: 3px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--brand-gold), var(--brand-gold-light));
+      color: #120e0a;
+      box-shadow: 0 3px 12px rgba(212, 175, 55, 0.42);
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      color: var(--brand-gold);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    }
+
+    .neu-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+    }
+
+    .neu-btn {
+      background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .neu-btn:active,
+    .neu-btn.active {
+      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+      color: var(--brand-gold);
+    }
+
+    .neu-inset {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .neu-inset::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-hero {
+      margin: 4px 18px 20px;
+      padding: 26px 20px 22px;
+      border-radius: 28px;
+      background: var(--bg-hero);
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(247, 216, 119, 0.45);
+    }
+
+    .brand-hero::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 216, 119, 0.25), transparent 70%);
+      top: -75px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .birlik-logo-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a1f14, #0a0806);
+      border: 2.5px solid var(--brand-gold-light);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(212, 175, 55, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .birlik-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: none;
+    }
+
+    .birlik-logo-img.visible {
+      display: block;
+    }
+
+    .birlik-logo-fallback.hidden {
+      display: none;
+    }
+
+    .brand-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--brand-gold-light);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-hero .hero-sub {
+      font-size: 12px;
+      color: #e6dccb;
+      margin-top: 5px;
+      letter-spacing: 0.4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-gallery-strip img {
+      width: 100%;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 13px;
+      border: 1.5px solid rgba(247, 216, 119, 0.5);
+    }
+
+    .section-pad {
+      padding: 0 18px;
+    }
+
+    .about-box {
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .about-box p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .stat-cell strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--brand-gold);
+    }
+
+    .stat-cell span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .menu-enter-btn {
+      width: 100%;
+      padding: 17px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(247, 216, 119, 0.65);
+      background: linear-gradient(135deg, #b6811c 0%, #f5d061 52%, #c99426 100%);
+      color: #120e0a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(198, 146, 34, 0.34);
+    }
+
+    .menu-enter-btn:active {
+      transform: scale(0.985);
+    }
+
+    .action-tile {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 7px 7px 14px var(--shadow-dark), -7px -7px 14px var(--shadow-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .action-tile:active {
+      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+    }
+
+    .tile-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+    }
+
+    .tile-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1b140d, #362516);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--brand-gold-light);
+      box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .tile-badge.gold-badge {
+      background: #120e0a;
+      color: var(--brand-gold-light);
+    }
+
+    .tile-title {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .menu-enter-btn .tile-title,
+    .menu-enter-btn .tile-sub {
+      color: #120e0a;
+    }
+
+    .tile-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tile-arrow {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-gold);
+    }
+
+    .menu-enter-btn .tile-arrow {
+      color: #120e0a;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 18px 14px;
+    }
+
+    .circle-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--brand-gold);
+    }
+
+    .sub-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brand-gold);
+      letter-spacing: 0.5px;
+    }
+
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cat-tab-btn {
+      padding: 13px;
+      font-size: 13.5px;
+      border-radius: 16px;
+    }
+
+    .cat-tab-btn.active {
+      background: linear-gradient(135deg, #1b140d, #362516);
+      color: var(--brand-gold-light);
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .dish-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dish-card {
+      padding: 13px;
+      border-radius: 22px;
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 11px;
+    }
+
+    .dish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .dish-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .dish-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--brand-gold);
+      white-space: nowrap;
+    }
+
+    .dish-info {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .dish-foot {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dish-vol {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .active-price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--brand-gold);
+    }
+
+    .secret-footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .login-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 8, 7, 0.78);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+
+    .login-backdrop.open {
+      display: flex;
+    }
+
+    .circle-login-card {
+      width: 325px;
+      height: 325px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 2px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 14px 14px 28px var(--shadow-dark), -14px -14px 28px var(--shadow-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .circle-login-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-gold);
+    }
+
+    .circle-login-card p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 4px 0 16px;
+    }
+
+    .secret-pass-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .signin-btn {
+      width: 80%;
+      padding: 11px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--brand-gold), var(--brand-gold-light));
+      color: #120e0a;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .cancel-login-btn {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .phone-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 8, 7, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 110;
+    }
+
+    .phone-sheet-backdrop.open {
+      display: flex;
+    }
+
+    .phone-sheet {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-surface);
+      border-top: 2px solid var(--brand-gold);
+      border-radius: 26px 26px 0 0;
+      padding: 22px 20px 28px;
+      text-align: center;
+    }
+
+    .phone-sheet h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand-gold);
+      margin-bottom: 6px;
+    }
+
+    .phone-number-big {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 10px 0 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .phone-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .call-direct-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--brand-gold), var(--brand-gold-light));
+      color: #120e0a;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .admin-box {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .admin-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand-gold);
+      margin-bottom: 12px;
+    }
+
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-form input,
+    .admin-form select,
+    .admin-form textarea {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 12.5px;
+    }
+
+    .upload-btn-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px;
+      font-size: 12px;
+      border-style: dashed;
+    }
+
+    .thumb-preview {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: none;
+    }
+
+    .logo-preview-circle {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 2px auto 0;
+      border: 2px solid var(--brand-gold);
+      display: none;
+    }
+
+    .save-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, #1b140d, #362516);
+      color: var(--brand-gold-light);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .manage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 13px;
+      margin-top: 8px;
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+
+    .remove-btn {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #120e0a;
+      color: #f7d877;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 200;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    <div class="top-controls">
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="theme-btn" id="themeToggleBtn" title="Kunduzgi / Tungi rejim">☀️</button>
+    </div>
+
+    <!-- ==================== 1. PORTFOLIO QISMI ==================== -->
+    <section id="portfolioView" class="view active">
+      <div class="brand-hero">
+        <div class="birlik-logo-wrap" aria-label="BIRLIK Logo">
+          <img
+            id="birlikHeroLogo"
+            alt="BIRLIK Milliy Restorani Logo"
+            class="birlik-logo-img"
+          />
+          <svg id="birlikHeroFallback" class="birlik-logo-fallback" width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" stroke="#F7D877" stroke-width="1.8" stroke-dasharray="3 3" />
+            <circle cx="50" cy="50" r="40" stroke="#D4AF37" stroke-width="1.2" />
+            <path d="M26 62V43C26 30 37 21 50 21C63 21 74 30 74 43V62" stroke="#D4AF37" stroke-width="1.5" opacity="0.75"/>
+            <text x="50" y="51" text-anchor="middle" fill="#F7D877" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" letter-spacing="1.2">BIRLIK</text>
+            <line x1="25" y1="57" x2="75" y2="57" stroke="#D4AF37" stroke-width="1.2" />
+            <text x="50" y="68" text-anchor="middle" fill="#EAE0CE" font-family="Montserrat, sans-serif" font-size="6.8" font-weight="700" letter-spacing="1.6">MILLIY RESTORAN</text>
+          </svg>
+        </div>
+
+        <h1 data-t="brandName">BIRLIK MILLIY RESTORANI</h1>
+        <p class="hero-sub" data-t="heroSub">Samarqand • Zamonaviy muhitda milliy ta’m</p>
+
+        <div class="hero-gallery-strip">
+          <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=500&q=75" alt="Milliy osh" />
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=75" alt="Kabob" />
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=75" alt="Restoran zali" />
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="neu-card about-box">
+          <p data-t="aboutText">
+            Haqiqiy samarqandcha mehmondo‘stlik, sarxil go‘shtdan tayyorlangan milliy taomlar, tabiiy ichimliklar va qulay oilaviy muhit bir joyda.
+          </p>
+          <div class="stats-row">
+            <div class="stat-cell">
+              <strong>10:00–23:00</strong>
+              <span data-t="statHours">Ish vaqti</span>
+            </div>
+            <div class="stat-cell">
+              <strong>100%</strong>
+              <span data-t="statHalal">Halol & Sarxil</span>
+            </div>
+            <div class="stat-cell">
+              <strong>VIP & Zal</strong>
+              <span data-t="statBanquet">Ziyofatlar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="links-stack">
+          <button class="menu-enter-btn" id="openMenuBtn">
+            <div class="tile-left">
+              <div class="tile-badge gold-badge">🍽️</div>
+              <div>
+                <div class="tile-title" data-t="btnMenuTitle">Menyu</div>
+                <div class="tile-sub" data-t="btnMenuSub">Taomlar va ichimliklar</div>
+              </div>
+            </div>
+            <span class="tile-arrow">›</span>
+          </button>
+
+          <a href="tel:+998970167777" target="_top" class="action-tile" id="phoneActionBtn">
+            <div class="tile-left">
+              <div class="tile-badge">📞</div>
+              <div>
+                <div class="tile-title" data-t="btnPhoneTitle">Telefon</div>
+                <div class="tile-sub">+998 97 016 77 77</div>
+              </div>
+            </div>
+            <span class="tile-arrow">›</span>
+          </a>
+
+          <a href="https://www.instagram.com/birlik_milliyrestoran" target="_blank" rel="noopener" class="action-tile">
+            <div class="tile-left">
+              <div class="tile-badge">📸</div>
+              <div>
+                <div class="tile-title" data-t="btnInstaTitle">Instagram</div>
+                <div class="tile-sub">@birlik_milliyrestoran</div>
+              </div>
+            </div>
+            <span class="tile-arrow">›</span>
+          </a>
+
+          <a
+            href="https://l.instagram.com/?u=https%3A%2F%2Fyandex.ru%2Fmaps%3Ftext%3D39.643987%252C66.916574%26si%3D154za88e2xb4vgxmn6z6ew81qc%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAae3RVl3dopdPSJCwksUMMteij3mnqbJP3regWvnakYlR25vbxEoHhE8z9XyAg_aem_DQqzZ5ipGNYZ0zKjyciSnw&e=AUCDrgWncvRQiEQo0covzE0jHtaSZjaoLtbtFgfS6CCmBYX7kXQ-IDjBL_MJ72y_cdJUtDiUIDWXJfyKZ9XkkzFRxDAmsfy0d8I_fOxoimvElGeQ4ug9xZ83aqc8BbBdEw6doA0"
+            target="_blank"
+            rel="noopener"
+            class="action-tile"
+          >
+            <div class="tile-left">
+              <div class="tile-badge">📍</div>
+              <div>
+                <div class="tile-title" data-t="btnLocTitle">Lokatsiya</div>
+                <div class="tile-sub" data-t="btnLocSub">Samarqand, F. Mahmudova ko‘chasi, 115</div>
+              </div>
+            </div>
+            <span class="tile-arrow">›</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MENYU QISMI ==================== -->
+    <section id="menuView" class="view">
+      <div class="sub-header">
+        <button class="neu-btn circle-icon-btn" id="backPortfolioBtn">←</button>
+        <h2 data-t="menuHeader">BIRLIK MENYU</h2>
+        <div style="width: 42px;"></div>
+      </div>
+
+      <div class="section-pad">
+        <div class="cat-tabs">
+          <button class="neu-btn cat-tab-btn active" data-cat="taom" data-t="tabFood">🍛 Taomlar</button>
+          <button class="neu-btn cat-tab-btn" data-cat="ichimlik" data-t="tabDrinks">🍹 Ichimliklar</button>
+        </div>
+
+        <input type="text" id="searchInput" class="neu-inset search-box" />
+
+        <div class="dish-cards" id="dishCardsContainer"></div>
+
+        <div class="secret-footer" id="secretTrigger" data-t="footerSecret">
+          BIRLIK MILLIY RESTORANI © 2026 • Samarqand
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ADMIN PANEL QISMI ==================== -->
+    <section id="adminView" class="view">
+      <div class="sub-header">
+        <button class="neu-btn circle-icon-btn" id="adminBackBtn">←</button>
+        <h2 data-t="adminTitle">ADMIN PANEL</h2>
+        <div style="width: 42px;"></div>
+      </div>
+
+      <div class="section-pad">
+        <div class="neu-card admin-box">
+          <h3 data-t="logoManageHeading">🖼️ Sayt logotipini galereyadan qo‘shish</h3>
+          <form class="admin-form" id="saveLogoForm">
+            <label class="neu-btn upload-btn-label" for="newLogoImage" data-t="uploadLogoLabel">
+              🖼️ Galereyadan logo tanlash
+            </label>
+            <input type="file" id="newLogoImage" accept="image/*" style="display: none;" />
+            <img id="newLogoPreview" class="logo-preview-circle" alt="Logo ko‘rinishi" />
+            <button type="submit" class="save-btn" data-t="btnSaveLogo">Logotipni saqlash</button>
+          </form>
+        </div>
+
+        <div class="neu-card admin-box">
+          <h3 data-t="addItemHeading">➕ Yangi taom yoki ichimlik qo‘shish</h3>
+          <form class="admin-form" id="addDishForm">
+            <select id="newDishCat" class="neu-inset">
+              <option value="taom" data-t="optFood">Taomlar</option>
+              <option value="ichimlik" data-t="optDrink">Ichimliklar</option>
+            </select>
+            <input type="text" id="newDishName" class="neu-inset" required />
+            <input type="text" id="newDishBadge" class="neu-inset" />
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="number" id="newDishPrice" class="neu-inset" required />
+              <input type="text" id="newDishWeight" class="neu-inset" required />
+            </div>
+            <textarea id="newDishDesc" class="neu-inset" rows="2" required></textarea>
+
+            <label class="neu-btn upload-btn-label" for="newDishImage" data-t="uploadImgLabel">
+              📷 Rasm yuklash (Qurilmadan)
+            </label>
+            <input type="file" id="newDishImage" accept="image/*" style="display: none;" />
+            <img id="newDishPreview" class="thumb-preview" alt="Rasm ko‘rinishi" />
+
+            <button type="submit" class="save-btn" data-t="btnSaveDish">Menyuga qo‘shish</button>
+          </form>
+        </div>
+
+        <div class="neu-card admin-box">
+          <h3 data-t="changePassHeading">🔑 Admin kodini o‘zgartirish</h3>
+          <form class="admin-form" id="changePassForm">
+            <input type="text" id="newAdminCodeInput" class="neu-inset" required />
+            <button type="submit" class="save-btn" data-t="btnSavePass">Yangi kodni saqlash</button>
+          </form>
+        </div>
+
+        <div class="neu-card admin-box">
+          <h3 data-t="listManageHeading">📋 Mavjud menyu</h3>
+          <div id="adminDishesContainer"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TELEFON OYNASI -->
+  <div class="phone-sheet-backdrop" id="phoneSheetBackdrop">
+    <div class="phone-sheet">
+      <h4 data-t="callModalTitle">Qo‘ng‘iroq qilish</h4>
+      <div class="phone-number-big">+998 97 016 77 77</div>
+      <div class="phone-actions-row">
+        <a href="tel:+998970167777" target="_top" class="call-direct-link" data-t="callNowBtn">📞 Qo‘ng‘iroq</a>
+        <button class="neu-btn" id="copyPhoneBtn" style="padding:13px; font-size:13px;" data-t="copyPhoneBtn">📋 Nusxalash</button>
+      </div>
+      <button class="cancel-login-btn" id="closePhoneSheetBtn" style="margin-top:16px;" data-t="btnCancel">Yopish</button>
+    </div>
+  </div>
+
+  <!-- YASHIRIN DOIRA LOGIN OYNASI -->
+  <div class="login-backdrop" id="loginBackdrop">
+    <div class="circle-login-card">
+      <h3 data-t="loginHeading">Login</h3>
+      <p data-t="loginSub">Admin maxfiy kodini kiriting</p>
+      <input type="password" id="secretCodeInput" class="neu-inset secret-pass-input" />
+      <button class="signin-btn" id="loginSubmitBtn" data-t="btnSignIn">SIGN IN</button>
+      <button class="cancel-login-btn" id="loginCancelBtn" data-t="btnCancel">Bekor qilish</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+    import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDN80SIjSt9a6zoBWKzNa_QWdt5PTXgpCQ",
+      authDomain: "birlik-milliy-restourant.firebaseapp.com",
+      databaseURL: "https://birlik-milliy-restourant-default-rtdb.firebaseio.com",
+      projectId: "birlik-milliy-restourant",
+      storageBucket: "birlik-milliy-restourant.firebasestorage.app",
+      messagingSenderId: "540593951864",
+      appId: "1:540593951864:web:50619dc24632db6732c98d",
+      measurementId: "G-Q62EZLNPPH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+    const db = getDatabase(app);
+
+    const dishesRef = ref(db, "birlik/dishes");
+    const adminCodeRef = ref(db, "birlik/adminCode");
+    const logoRef = ref(db, "birlik/logo");
+
+    const DEFAULT_ADMIN_SECRET = "BIRLIK MILLIY RESTAURANT";
+    const PHONE_DISPLAY = "+998 97 016 77 77";
+
+    const TRANSLATIONS = {
+      uz: {
+        brandName: "BIRLIK MILLIY RESTORANI",
+        heroSub: "Samarqand • Zamonaviy muhitda milliy ta’m",
+        aboutText: "Haqiqiy samarqandcha mehmondo‘stlik, sarxil go‘shtdan tayyorlangan milliy taomlar, tabiiy ichimliklar va qulay oilaviy muhit bir joyda.",
+        statHours: "Ish vaqti",
+        statHalal: "Halol & Sarxil",
+        statBanquet: "Ziyofatlar",
+        btnMenuTitle: "Menyu",
+        btnMenuSub: "Taomlar va ichimliklar",
+        btnPhoneTitle: "Telefon",
+        btnInstaTitle: "Instagram",
+        btnLocTitle: "Lokatsiya",
+        btnLocSub: "Samarqand, F. Mahmudova ko‘chasi, 115",
+        callModalTitle: "Restoran telefoni",
+        callNowBtn: "📞 Qo‘ng‘iroq",
+        copyPhoneBtn: "📋 Nusxalash",
+        phoneCopied: "✅ Raqam nusxalandi: +998 97 016 77 77",
+        menuHeader: "BIRLIK MENYU",
+        tabFood: "🍛 Taomlar",
+        tabDrinks: "🍹 Ichimliklar",
+        searchPlaceholder: "🔍 Taom yoki ichimlik qidirish...",
+        currency: "so‘m",
+        emptyList: "Bu bo‘limda hozircha ma’lumot topilmadi.",
+        footerSecret: "BIRLIK MILLIY RESTORANI © 2026 • Samarqand",
+        loginHeading: "Login",
+        loginSub: "Admin maxfiy kodini kiriting",
+        secretPlaceholder: "Maxfiy kod",
+        btnSignIn: "SIGN IN",
+        btnCancel: "Bekor qilish",
+        wrongCode: "❌ Kod noto‘g‘ri!",
+        adminWelcome: "✅ Admin panel ochildi",
+        adminTitle: "ADMIN PANEL",
+        logoManageHeading: "🖼️ Sayt logotipini galereyadan qo‘shish",
+        uploadLogoLabel: "🖼️ Galereyadan logo tanlash",
+        btnSaveLogo: "Logotipni saqlash",
+        logoSaved: "✅ Logotip bazaga saqlandi!",
+        logoNotSelected: "❌ Avval galereyadan rasm tanlang!",
+        addItemHeading: "➕ Yangi taom yoki ichimlik qo‘shish",
+        optFood: "Taomlar",
+        optDrink: "Ichimliklar",
+        namePlaceholder: "Nomi (masalan: Samarqand Manti)",
+        badgePlaceholder: "Yorliq (masalan: Xit / Yangi)",
+        pricePlaceholder: "Narxi (so‘m)",
+        weightPlaceholder: "Vazni / Hajmi (400 gr)",
+        descPlaceholder: "Qisqacha tavsifi...",
+        uploadImgLabel: "📷 Rasm yuklash (Qurilmadan)",
+        btnSaveDish: "Menyuga qo‘shish",
+        dishAdded: "✅ Bazaga qo‘shildi!",
+        changePassHeading: "🔑 Admin kodini o‘zgartirish",
+        newPassPlaceholder: "Yangi admin kodini kiriting",
+        btnSavePass: "Yangi kodni saqlash",
+        passUpdated: "✅ Admin kodi bazada yangilandi!",
+        passEmpty: "❌ Kod bo‘sh bo‘lmasligi kerak!",
+        listManageHeading: "📋 Mavjud menyu",
+        btnDelete: "O‘chirish",
+        deletedMsg: "✅ Bazadan o‘chirildi",
+        dbError: "⚠️ Bazaga ulanishda xato (Rules ni tekshiring)"
+      },
+      ru: {
+        brandName: "БИРЛИК НАЦИОНАЛЬНЫЙ РЕСТОРАН",
+        heroSub: "Самарканд • Национальный вкус в современной атмосфере",
+        aboutText: "Настоящее самаркандское гостеприимство, национальные блюда из отборного мяса, свежие напитки и уютная семейная атмосфера.",
+        statHours: "Режим работы",
+        statHalal: "Халяль и свежее",
+        statBanquet: "Банкеты",
+        btnMenuTitle: "Меню",
+        btnMenuSub: "Блюда и напитки",
+        btnPhoneTitle: "Телефон",
+        btnInstaTitle: "Instagram",
+        btnLocTitle: "Локация",
+        btnLocSub: "Самарканд, ул. Ф. Махмудова, 115",
+        callModalTitle: "Телефон ресторана",
+        callNowBtn: "📞 Позвонить",
+        copyPhoneBtn: "📋 Скопировать",
+        phoneCopied: "✅ Номер скопирован: +998 97 016 77 77",
+        menuHeader: "МЕНЮ БИРЛИК",
+        tabFood: "🍛 Блюда",
+        tabDrinks: "🍹 Напитки",
+        searchPlaceholder: "🔍 Поиск блюд или напитков...",
+        currency: "сум",
+        emptyList: "В этом разделе пока нет позиций.",
+        footerSecret: "BIRLIK MILLIY RESTORANI © 2026 • Самарканд",
+        loginHeading: "Login",
+        loginSub: "Введите секретный код администратора",
+        secretPlaceholder: "Секретный код",
+        btnSignIn: "SIGN IN",
+        btnCancel: "Отмена",
+        wrongCode: "❌ Неверный код!",
+        adminWelcome: "✅ Админ-панель открыта",
+        adminTitle: "АДМИН-ПАНЕЛЬ",
+        logoManageHeading: "🖼️ Загрузить логотип сайта из галереи",
+        uploadLogoLabel: "🖼️ Выбрать логотип из галереи",
+        btnSaveLogo: "Сохранить логотип",
+        logoSaved: "✅ Логотип сохранён в базе!",
+        logoNotSelected: "❌ Сначала выберите изображение из галереи!",
+        addItemHeading: "➕ Добавить блюдо или напиток",
+        optFood: "Блюда",
+        optDrink: "Напитки",
+        namePlaceholder: "Название (например: Самаркандские манты)",
+        badgePlaceholder: "Метка (например: Хит / Новинка)",
+        pricePlaceholder: "Цена (сум)",
+        weightPlaceholder: "Вес / Объём (400 гр)",
+        descPlaceholder: "Краткое описание...",
+        uploadImgLabel: "📷 Загрузить фото (с устройства)",
+        btnSaveDish: "Добавить в меню",
+        dishAdded: "✅ Сохранено в базе!",
+        changePassHeading: "🔑 Изменить код админа",
+        newPassPlaceholder: "Введите новый код админа",
+        btnSavePass: "Сохранить новый код",
+        passUpdated: "✅ Код администратора обновлён!",
+        passEmpty: "❌ Код не может быть пустым!",
+        listManageHeading: "📋 Список меню",
+        btnDelete: "Удалить",
+        deletedMsg: "✅ Удалено из базы",
+        dbError: "⚠️ Ошибка подключения к базе (проверьте Rules)"
+      },
+      en: {
+        brandName: "BIRLIK NATIONAL RESTAURANT",
+        heroSub: "Samarkand • National taste in a modern atmosphere",
+        aboutText: "Authentic Samarkand hospitality, traditional dishes crafted from prime cuts, refreshing drinks, and a warm family atmosphere.",
+        statHours: "Open Hours",
+        statHalal: "Halal & Fresh",
+        statBanquet: "Banquets",
+        btnMenuTitle: "Menu",
+        btnMenuSub: "Dishes and drinks",
+        btnPhoneTitle: "Phone",
+        btnInstaTitle: "Instagram",
+        btnLocTitle: "Location",
+        btnLocSub: "115 F. Makhmudov St, Samarkand",
+        callModalTitle: "Restaurant Phone",
+        callNowBtn: "📞 Call Now",
+        copyPhoneBtn: "📋 Copy Number",
+        phoneCopied: "✅ Number copied: +998 97 016 77 77",
+        menuHeader: "BIRLIK MENU",
+        tabFood: "🍛 Dishes",
+        tabDrinks: "🍹 Drinks",
+        searchPlaceholder: "🔍 Search dishes or drinks...",
+        currency: "UZS",
+        emptyList: "No items found in this section.",
+        footerSecret: "BIRLIK MILLIY RESTORANI © 2026 • Samarkand",
+        loginHeading: "Login",
+        loginSub: "Enter admin secret code",
+        secretPlaceholder: "Secret code",
+        btnSignIn: "SIGN IN",
+        btnCancel: "Cancel",
+        wrongCode: "❌ Invalid code!",
+        adminWelcome: "✅ Admin panel unlocked",
+        adminTitle: "ADMIN PANEL",
+        logoManageHeading: "🖼️ Upload site logo from gallery",
+        uploadLogoLabel: "🖼️ Pick logo from gallery",
+        btnSaveLogo: "Save logo",
+        logoSaved: "✅ Logo saved to database!",
+        logoNotSelected: "❌ Please choose an image from gallery first!",
+        addItemHeading: "➕ Add new dish or drink",
+        optFood: "Dishes",
+        optDrink: "Drinks",
+        namePlaceholder: "Name (e.g. Samarkand Manti)",
+        badgePlaceholder: "Tag (e.g. Popular / New)",
+        pricePlaceholder: "Price (UZS)",
+        weightPlaceholder: "Weight / Size (400 gr)",
+        descPlaceholder: "Short description...",
+        uploadImgLabel: "📷 Upload photo (From device)",
+        btnSaveDish: "Add to menu",
+        dishAdded: "✅ Saved to database!",
+        changePassHeading: "🔑 Change admin code",
+        newPassPlaceholder: "Enter new admin code",
+        btnSavePass: "Save new code",
+        passUpdated: "✅ Admin code updated!",
+        passEmpty: "❌ Code cannot be empty!",
+        listManageHeading: "📋 Current menu",
+        btnDelete: "Delete",
+        deletedMsg: "✅ Deleted from database",
+        dbError: "⚠️ Database connection error (check Rules)"
+      }
+    };
+
+    const INITIAL_DISHES = {
+      101: {
+        id: 101,
+        cat: "taom",
+        name: { uz: "Samarqand Zig‘ir Oshi", ru: "Самаркандский плов", en: "Samarkand Plov" },
+        badge: { uz: "Xit taom", ru: "Хит", en: "Popular" },
+        price: 55000,
+        weight: "450 gr",
+        desc: {
+          uz: "An’anaviy qozonda zig‘ir yog‘i, sariq sabzi, no‘xat va yumshoq mol go‘shti bilan.",
+          ru: "Традиционный плов на льняном масле с желтой морковью, нутом и говядиной.",
+          en: "Traditional pilaf with flaxseed oil, yellow carrots, chickpeas & tender beef."
+        },
+        img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80"
+      },
+      102: {
+        id: 102,
+        cat: "taom",
+        name: { uz: "Qozon Kabob", ru: "Казан-кебаб", en: "Kazan Kebab" },
+        badge: { uz: "Maxsus", ru: "Фирменное", en: "Signature" },
+        price: 85000,
+        weight: "400 gr",
+        desc: {
+          uz: "Qizdirilgan qozonda qovurilgan sersuv qo‘y qovurg‘alari va tillarang kartoshka.",
+          ru: "Сочные бараньи ребрышки с румяным картофелем, обжаренные в казане.",
+          en: "Juicy lamb ribs slow-fried in a cauldron with golden potatoes."
+        },
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      103: {
+        id: 103,
+        cat: "taom",
+        name: { uz: "G‘ijduvon Shashlik", ru: "Гиждуванский шашлык", en: "Gijduvan Kebab" },
+        badge: { uz: "Ko‘mirda", ru: "На углях", en: "Charcoal" },
+        price: 28000,
+        weight: "220 gr",
+        desc: {
+          uz: "Maxsus ziravorlar bilan tayyorlangan maydalangan sersuv kabob.",
+          ru: "Сочный рубленый шашлык с фирменными специями на углях.",
+          en: "Juicy minced meat skewer with traditional spices over charcoal."
+        },
+        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80"
+      },
+      201: {
+        id: 201,
+        cat: "ichimlik",
+        name: { uz: "Anor va Yalpizli Limonad", ru: "Гранатово-мятный лимонад", en: "Pomegranate Mint Lemonade" },
+        badge: { uz: "Sovuq", ru: "Освежающий", en: "Chilled" },
+        price: 45000,
+        weight: "1000 ml",
+        desc: {
+          uz: "Tabiiy anor sharbati, yangi yalpiz barglari, limon va muz bo‘laklari bilan.",
+          ru: "Натуральный гранатовый сок, свежая мята, лайм и колотый лед.",
+          en: "Natural pomegranate juice with fresh mint leaves, lime & ice."
+        },
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      },
+      202: {
+        id: 202,
+        cat: "ichimlik",
+        name: { uz: "Samarqand Novvotli Choy", ru: "Зеленый чай с наватом", en: "Samarkand Tea with Navat" },
+        badge: { uz: "Choyxona", ru: "Чайхана", en: "Tea House" },
+        price: 25000,
+        weight: "700 ml",
+        desc: {
+          uz: "Xushbo‘y ko‘k choy, kristall novvot va limon bo‘laklari bilan.",
+          ru: "Ароматный зеленый чай с кристаллическим наватом и лимоном.",
+          en: "Fragrant green tea served with crystal rock sugar and lemon."
+        },
+        img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=800&q=80"
+      }
+    };
+
+    let dishes = JSON.parse(localStorage.getItem("birlik_fb_dishes") || "null") || Object.values(INITIAL_DISHES);
+    let adminSecret = localStorage.getItem("birlik_fb_admin_code") || DEFAULT_ADMIN_SECRET;
+    let heroLogo = localStorage.getItem("birlik_fb_logo") || "";
+    let lang = localStorage.getItem("birlik_fb_lang") || "uz";
+    let isDark = localStorage.getItem("birlik_fb_dark") !== "false";
+    let activeCat = "taom";
+    let uploadedImgData = "";
+    let uploadedLogoData = "";
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { box.style.display = "none"; }, 2800);
+    }
+
+    function saveLocal() {
+      localStorage.setItem("birlik_fb_dishes", JSON.stringify(dishes));
+      localStorage.setItem("birlik_fb_admin_code", adminSecret);
+      localStorage.setItem("birlik_fb_logo", heroLogo);
+      localStorage.setItem("birlik_fb_lang", lang);
+      localStorage.setItem("birlik_fb_dark", String(isDark));
+    }
+
+    function applyHeroLogo(src) {
+      const imgEl = document.getElementById("birlikHeroLogo");
+      const fallbackEl = document.getElementById("birlikHeroFallback");
+      if (src && typeof src === "string" && src.trim()) {
+        imgEl.src = src.trim();
+        imgEl.classList.add("visible");
+        fallbackEl.classList.add("hidden");
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.classList.remove("visible");
+        fallbackEl.classList.remove("hidden");
+      }
+    }
+
+    function compressImageFile(file, maxSize = 480, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(maxSize / img.width, maxSize / img.height, 1);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function navigateTo(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatMoney(val) {
+      return `${Number(val).toLocaleString("ru-RU")} ${TRANSLATIONS[lang].currency}`;
+    }
+
+    function getLocalizedField(field) {
+      if (typeof field === "string") return field;
+      if (!field) return "";
+      return field[lang] || field.uz || field.ru || field.en || "";
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark-mode", isDark);
+      document.getElementById("themeToggleBtn").textContent = isDark ? "☀️" : "🌙";
+    }
+
+    function applyLanguage() {
+      const t = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-t]").forEach(el => {
+        const key = el.getAttribute("data-t");
+        if (typeof t[key] === "string") el.textContent = t[key];
+      });
+
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("secretCodeInput").placeholder = t.secretPlaceholder;
+      document.getElementById("newDishName").placeholder = t.namePlaceholder;
+      document.getElementById("newDishBadge").placeholder = t.badgePlaceholder;
+      document.getElementById("newDishPrice").placeholder = t.pricePlaceholder;
+      document.getElementById("newDishWeight").placeholder = t.weightPlaceholder;
+      document.getElementById("newDishDesc").placeholder = t.descPlaceholder;
+      document.getElementById("newAdminCodeInput").placeholder = t.newPassPlaceholder;
+
+      renderDishes();
+      renderAdminPanel();
+    }
+
+    function renderDishes() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("dishCardsContainer");
+
+      const list = dishes.filter(item => {
+        if (item.cat !== activeCat) return false;
+        const n = getLocalizedField(item.name).toLowerCase();
+        const d = getLocalizedField(item.desc).toLowerCase();
+        return !q || n.includes(q) || d.includes(q);
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px;">${TRANSLATIONS[lang].emptyList}</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <article class="neu-card dish-card">
+          <img src="${item.img}" alt="${getLocalizedField(item.name)}" loading="lazy" />
+          <div class="dish-head">
+            <h3 class="dish-name">${getLocalizedField(item.name)}</h3>
+            <span class="dish-badge">${getLocalizedField(item.badge)}</span>
+          </div>
+          <p class="dish-info">${getLocalizedField(item.desc)}</p>
+          <div class="dish-foot">
+            <span class="dish-vol">${item.weight}</span>
+            <span class="active-price">${formatMoney(item.price)}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAdminPanel() {
+      const t = TRANSLATIONS[lang];
+      const dishBox = document.getElementById("adminDishesContainer");
+      dishBox.innerHTML = dishes.map(d => `
+        <div class="manage-row">
+          <div>
+            <strong>${getLocalizedField(d.name)}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${formatMoney(d.price)}</div>
+          </div>
+          <button class="remove-btn" data-remove-id="${d.id}">${t.btnDelete}</button>
+        </div>
+      `).join("");
+
+      dishBox.querySelectorAll("[data-remove-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-remove-id");
+          dishes = dishes.filter(item => String(item.id) !== String(id));
+          saveLocal();
+          renderDishes();
+          renderAdminPanel();
+          try {
+            await remove(ref(db, `birlik/dishes/${id}`));
+          } catch (_) {}
+          showToast(TRANSLATIONS[lang].deletedMsg);
+        });
+      });
+    }
+
+    // REALTIME DATABASE LISTENERS
+    onValue(dishesRef, (snapshot) => {
+      const val = snapshot.val();
+      if (val && typeof val === "object") {
+        dishes = Object.values(val).sort((a, b) => Number(b.id) - Number(a.id));
+        saveLocal();
+        renderDishes();
+        renderAdminPanel();
+      }
+    });
+
+    onValue(adminCodeRef, (snapshot) => {
+      const val = snapshot.val();
+      if (typeof val === "string" && val.trim()) {
+        adminSecret = val.trim();
+        saveLocal();
+      }
+    });
+
+    onValue(logoRef, (snapshot) => {
+      const val = snapshot.val();
+      if (typeof val === "string" && val.trim()) {
+        heroLogo = val.trim();
+        saveLocal();
+        applyHeroLogo(heroLogo);
+      }
+    });
+
+    // PHONE SHEET
+    document.getElementById("phoneActionBtn").addEventListener("click", (e) => {
+      if (window.self !== window.top) {
+        e.preventDefault();
+        document.getElementById("phoneSheetBackdrop").classList.add("open");
+      }
+    });
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(PHONE_DISPLAY);
+      showToast(TRANSLATIONS[lang].phoneCopied);
+      document.getElementById("phoneSheetBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("closePhoneSheetBtn").addEventListener("click", () => {
+      document.getElementById("phoneSheetBackdrop").classList.remove("open");
+    });
+
+    // THEME & LANG
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      isDark = !isDark;
+      applyTheme();
+      saveLocal();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        saveLocal();
+        applyLanguage();
+      });
+    });
+
+    // NAVIGATION
+    document.getElementById("openMenuBtn").addEventListener("click", () => {
+      navigateTo("menuView");
+      renderDishes();
+    });
+
+    document.getElementById("backPortfolioBtn").addEventListener("click", () => {
+      navigateTo("portfolioView");
+    });
+
+    document.getElementById("adminBackBtn").addEventListener("click", () => {
+      navigateTo("menuView");
+      renderDishes();
+    });
+
+    document.querySelectorAll(".cat-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderDishes();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderDishes);
+
+    // SECRET ADMIN LOGIN (3 TAPS)
+    let taps = 0;
+    let tapReset = null;
+    document.getElementById("secretTrigger").addEventListener("click", () => {
+      taps++;
+      clearTimeout(tapReset);
+      tapReset = setTimeout(() => { taps = 0; }, 1200);
+      if (taps >= 3) {
+        taps = 0;
+        document.getElementById("secretCodeInput").value = "";
+        document.getElementById("loginBackdrop").classList.add("open");
+      }
+    });
+
+    document.getElementById("loginCancelBtn").addEventListener("click", () => {
+      document.getElementById("loginBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("loginSubmitBtn").addEventListener("click", () => {
+      const val = document.getElementById("secretCodeInput").value.trim();
+      if (val === adminSecret) {
+        document.getElementById("loginBackdrop").classList.remove("open");
+        navigateTo("adminView");
+        renderAdminPanel();
+        showToast(TRANSLATIONS[lang].adminWelcome);
+      } else {
+        showToast(TRANSLATIONS[lang].wrongCode);
+      }
+    });
+
+    // LOGO UPLOAD FROM GALLERY
+    document.getElementById("newLogoImage").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        uploadedLogoData = await compressImageFile(file, 380, 0.8);
+        const preview = document.getElementById("newLogoPreview");
+        preview.src = uploadedLogoData;
+        preview.style.display = "block";
+      } catch (_) {}
+    });
+
+    document.getElementById("saveLogoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!uploadedLogoData) {
+        showToast(TRANSLATIONS[lang].logoNotSelected);
+        return;
+      }
+      heroLogo = uploadedLogoData;
+      applyHeroLogo(heroLogo);
+      saveLocal();
+      try {
+        await set(logoRef, heroLogo);
+      } catch (_) {}
+      uploadedLogoData = "";
+      document.getElementById("newLogoPreview").style.display = "none";
+      e.target.reset();
+      showToast(TRANSLATIONS[lang].logoSaved);
+    });
+
+    // CHANGE ADMIN CODE
+    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const updated = document.getElementById("newAdminCodeInput").value.trim();
+      if (!updated) {
+        showToast(TRANSLATIONS[lang].passEmpty);
+        return;
+      }
+      adminSecret = updated;
+      saveLocal();
+      try {
+        await set(adminCodeRef, adminSecret);
+      } catch (_) {}
+      e.target.reset();
+      showToast(TRANSLATIONS[lang].passUpdated);
+    });
+
+    // ADD DISH
+    document.getElementById("newDishImage").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        uploadedImgData = await compressImageFile(file, 600, 0.78);
+        const preview = document.getElementById("newDishPreview");
+        preview.src = uploadedImgData;
+        preview.style.display = "block";
+      } catch (_) {}
+    });
+
+    document.getElementById("addDishForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("newDishName").value.trim();
+      const badgeVal = document.getElementById("newDishBadge").value.trim() || "Maxsus";
+      const descVal = document.getElementById("newDishDesc").value.trim();
+      const id = Date.now();
+
+      const newDish = {
+        id,
+        cat: document.getElementById("newDishCat").value,
+        name: { uz: nameVal, ru: nameVal, en: nameVal },
+        badge: { uz: badgeVal, ru: badgeVal, en: badgeVal },
+        price: Number(document.getElementById("newDishPrice").value),
+        weight: document.getElementById("newDishWeight").value.trim(),
+        desc: { uz: descVal, ru: descVal, en: descVal },
+        img: uploadedImgData || "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"
+      };
+
+      dishes.unshift(newDish);
+      saveLocal();
+      renderDishes();
+      renderAdminPanel();
+
+      try {
+        await set(ref(db, `birlik/dishes/${id}`), newDish);
+      } catch (_) {}
+
+      uploadedImgData = "";
+      document.getElementById("newDishPreview").style.display = "none";
+      e.target.reset();
+      showToast(TRANSLATIONS[lang].dishAdded);
+    });
+
+    applyHeroLogo(heroLogo);
+    applyTheme();
+    applyLanguage();
+  </script>
+</body>
+</html>
